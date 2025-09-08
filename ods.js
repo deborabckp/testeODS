@@ -62,25 +62,21 @@ function abrirAba(id) {
 }
 
 function validarQuiz() {
-   const respostas = {
-    q1: "17",
-    q2: "erradicacao",
-    q3: "educacao",
-    q4: "igualdade",
-    q5: "clima"
+  let respostas = {
+    q1: "resposta1",
+    q2: "resposta2",
+    q3: "resposta3",
+    q4: "resposta4",
+    q5: "resposta4"
   };
 
   let form = document.getElementById("quizForm");
   let acertos = 0;
 
-  for (let q in respostas) {
-    let selecionado = form.querySelector(`input[name="${q}"]:checked`);
-    if (selecionado && selecionado.value === respostas[q]) {
-      acertos++;
-    }
-  }
-  if (acertos === 3) msg += " Parabéns!";
-  let msg = `Você acertou ${acertos} de 5 questões.`;
+  if (form.q1.value === respostas.q1) acertos++;
+  if (form.q2.value === respostas.q2) acertos++;
 
+  let msg = `Você acertou ${acertos} de 5 questões.`;
+  if (acertos === 3) msg += " Parabéns!";
   document.getElementById("resultadoQuiz").innerText = msg;
 }
