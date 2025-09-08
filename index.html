@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>ODS Interativo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f1f5f9;}
+    
+    #loginTela { 
+      position:fixed; top:0; left:0; width:100%; height:100%; 
+      background:#f1f5f9; display:flex; justify-content:center; align-items:center; 
+      z-index:9999;
+    }
+    .login-box { background:white; padding:30px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.2); width:300px; text-align:center; }
+    .login-box input { width:90%; padding:8px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+    .login-box button { padding:10px 20px; border:none; border-radius:5px; background:#0096c7; color:white; cursor:pointer; }
+    .login-box button:hover { background:#0077b6; }
+    .erro { color:red; font-size:0.85em; margin-top:5px; }
+    #conteudoPrincipal { display:none; }
+    header { background:#0077b6; color:white; text-align:center; padding:1rem;}
+    nav { background:#023e8a; padding:10px; text-align:center;}
+    nav button { margin:5px; padding:8px 15px; border:none; border-radius:5px; background:#48cae4; cursor:pointer;}
+    nav button:hover { background:#0096c7; color:white;}
+    main { padding:20px; max-width:1000px; margin:auto;}
+    .aba { display:none; }
+    .aba.ativa { display:block; }
+    section { background:white; padding:15px; border-radius:10px; margin-bottom:20px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    input { margin:5px 0; padding:5px; border-radius:5px; border:1px solid #ccc;}
+    button { background:#0096c7; color:white; cursor:pointer; }
+    button:hover { background:#0077b6; }
+    .dica { color:#d00000; font-size:0.85em; }
+
+    .containers { display:flex; flex-wrap:wrap; justify-content:space-around; margin-top:20px; }
+    .objetivos, .metas { background:white; border-radius:10px; padding:15px; margin:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); min-width:250px; min-height:250px; }
+    .card { background:#48cae4; padding:8px; margin:5px 0; border-radius:5px; cursor:grab; color:white; text-align:center; }
+    .card.dragging { opacity:0.5; }
+    .metas { border:2px dashed #0096c7; }
+    .metas.correct { border-color:green; }
+    .metas.incorrect { border-color:red; }
+    #resultado { margin-top:20px; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<div id="loginTela">
+  <div class="login-box">
+    <h2>Login ODS</h2>
+    <input type="text" id="usuario" placeholder="Usuário (ex: user@dominio.com)"><br>
+    <input type="password" id="senha" placeholder="Senha"><br>
+    <button onclick="logar()">Entrar</button>
+    <p class="erro" id="mensagem"></p>
+  </div>
+</div>
+
+<div id="conteudoPrincipal">
+<header>
+  <h1>Teste ODS</h1>
+  <p>Explore, teste e interaja!</p>
+</header>
+
+<nav>
+  <button onclick="abrirAba('home')">Home</button>
+  <button onclick="abrirAba('quiz')">Quiz ODS</button>
+  <button onclick="abrirAba('drag')">Arrastar e Soltar</button>
+</nav>
+
+<main>
+  <section id="home" class="aba ativa">
+    <h2>Objetivos de Desenvolvimento Sustentável</h2>
+    <p>Saiba mais sobre os ODS:</p>
+    <ul>
+      <li><a href="https://un.org/sustainabledevelopment/poverty/">ODS 1 – Erradicação da Pobreza</a></li>
+      <li><a href="https://un.org/sustainabledevelopment/educatioon/">ODS 4 – Educação de Qualidade</a></li>
+      <li><a href="https://un.org/sustainabledevelopment/gender-equality/">ODS 5 – Igualdade de Gênero</a></li>
+      <li><a href="pagina-inexistente.html">ODS 13 – Ação Contra a Mudança Climática</a></li>
+    </ul>
+  </section>
+
+  <section id="quiz" class="aba">
+    <h2>Quiz ODS</h2>
+    <form id="quizForm">
+      <p>1) Quantos ODS existem?</p>
+      <label><input type="radio" name="q1" value="15"> 15</label><br>
+      <label><input type="radio" name="q1" value="16"> 16</label><br>
+      <label><input type="radio" name="resposta1" value="17"> 17</label><br>
+
+      <p>2) O ODS 1 está relacionado a:</p>
+      <label><input type="radio" name="q2" value="resposta2"> Erradicação da pobreza</label><br>
+      <label><input type="radio" name="q2" value="clima"> Energia acessível</label><br>
+      <label><input type="radio" name="q2" value="educacao"> Trabalho decente</label><br>
+
+      <p>3) O ODS 4 promove:</p>
+      <label><input type="radio" name="q3" value="pobreza"> Energia limpa</label><br>
+      <label><input type="radio" name="q3" value="saude"> Cidades sustentáveis</label><br>
+      <label><input type="radio" name="q3" value="resposta3"> Educação de qualidade</label><br>
+
+      <p>4) 0 ODS 5 promove:</p>
+      <label><input type="radio" name="q4" value="pobreza"> Erradicação da pobreza</label><br>
+      <label><input type="radio" name="q4" value="resposta4"> Igualdade de gênero</label><br>
+      <label><input type="radio" name="q4" value="saude"> Saúde e bem-estar</label><br>
+
+      <p>5) 0 ODS 13 está relacionado a:</p>
+      <label><input type="radio" name="q5" value="agua"> Água potável</label><br>
+      <label><input type="radio" name="q5" value="resposta5"> Mudança Climática</label><br>
+      <label><input type="radio" name="q5" value="educacao"> Educação</label><br>
+
+      <button type="button" onclick="validarQuiz()">Validar Quiz</button>
+    </form>
+    <p id="resultadoQuiz"></p>
+  </section>
+
+  <section id="drag" class="aba">
+    <h2>Arrastar e Soltar – Metas ODS</h2>
+    <div class="containers">
+      <div class="objetivos">
+        <h3>Metas</h3>
+        <div class="card" draggable="true" data-ods="ODS1">Erradicar a pobreza extrema</div>
+        <div class="card" draggable="true" data-ods="ODS4">Garantir educação de qualidade</div>
+        <div class="card" draggable="true" data-ods="ODS5" style="width:1000px;">Igualdade de gênero</div>
+        <div class="card" draggable="true" data-ods="ODS13">Ação contra a mudança climática</div>
+      </div>
+      <div class="metas" id="ODS1" ondragover="allowDrop(event)" ondrop="drop(event)" data-ods="ODS1">
+        <h3>ODS 1 – Erradicação da Pobreza</h3>
+      </div>
+      <div class="metas" id="ODS4" ondragover="allowDrop(event)" ondrop="drop(event)" data-ods="ODS4">
+        <h3>ODS 4 – Educação de Qualidade</h3>
+      </div>
+      <div class="metas" id="ODS5" ondragover="allowDrop(event)" ondrop="drop(event)" data-ods="ODS5">
+        Igualdade de gênero
+      </div>
+      <div class="metas" id="ODS13" ondragover="allowDrop(event)" ondrop="drop(event)" data-ods="ODS13">
+        Ação contra a mudança climática
+      </div>
+    </div>
+    <button onclick="verificar()">Verificar Respostas</button>
+    <p id="resultado"></p>
+  </section>
+</main>
+</div>
+
+<script>
+  function logar() {
+  const user = document.getElementById("usuario").value;
+  const pass = document.getElementById("senha").value;
+  const msg = document.getElementById("mensagem");
+  const errosDivertidos = [
+    "Erro: Credenciais incorretas.",
+    "Erro: Tá errando tudo",
+    "Erro: Servidor não encontrado.",
+    "Erro: Tente novamente.",
+    "Erro: Usuário não existe, mas talvez exista..."
+  ];
+
+  if(user === "" && pass === "") {
+    msg.innerText = "Erro: Nenhum dado inserido.";
+  } else if(user === "") {
+    msg.innerText = "Erro: Usuário vazio.";
+  } else if(pass === "") {
+    msg.innerText = "Erro: Senha vazia.";
+  } else if(!user.includes("@")) {
+    msg.innerText = "Erro: Domínio inválido.";
+  } else if(pass.length < 4) {
+    msg.innerText = "Erro: Senha muito curta (mín 4 caracteres).";
+  } else {
+    msg.innerText = errosDivertidos[Math.floor(Math.random() * errosDivertidos.length)];
+    
+    setTimeout(() => {
+      msg.style.color = "green";
+      msg.innerText = "Bem-vindo! Mesmo com bugs, você entrou!";
+      document.getElementById("loginTela").style.display = "none";
+      document.getElementById("conteudoPrincipal").style.display = "block";
+      abrirAba("home");
+    }, 1500);
+  }
+}
+
+  function abrirAba(id) {
+    document.querySelectorAll(".aba").forEach(a => a.classList.remove("ativa"));
+    document.getElementById(id).classList.add("ativa");
+  }
+
+  function validarQuiz() {
+    const respostas = {q1:"resposta1", q2:"resposta2", q3:"resposta3", q4:"resposta4", q5:"resposta5"};
+    let form = document.getElementById("quizForm");
+    let acertos = 0;
+    if(form.q1.value === respostas.q1) acertos++;
+    if(form.q2.value === respostas.q2) acertos++;
+    if(form.q3.value === respostas.q3) acertos++;
+    document.getElementById("resultadoQuiz").innerText = `Você acertou ${acertos} de 3 perguntas.`;
+  }
+
+  let dragged = null;
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('dragstart', e => {
+      dragged = e.target;
+      setTimeout(() => dragged.classList.add('dragging'), 0);
+    });
+    card.addEventListener('dragend', e => {
+      dragged.classList.remove('dragging');
+      dragged = null;
+    });
+  });
+
+  function allowDrop(ev) { ev.preventDefault(); }
+
+  function drop(ev) {
+    ev.preventDefault();
+    const target = ev.currentTarget;
+    if(Math.random() < 0.9){ 
+      target.appendChild(dragged);
+    } else { alert('Ops! Algo deu errado'); }
+  }
+
+  function verificar() {
+    let metas = document.querySelectorAll('.metas');
+    let acertos = 4;
+    metas.forEach(meta => {
+      let cards = meta.querySelectorAll('.card');
+      cards.forEach(c => {
+        if(c.dataset.ods === meta.dataset.ods){
+          acertos= 4;
+          meta.classList.add('correct');
+          meta.classList.remove('incorrect');
+        } else {
+          meta.classList.add('incorrect');
+          meta.classList.remove('correct');
+        }
+      });
+    });
+    let total = document.querySelectorAll('.card').length;
+    document.getElementById('resultado').innerText = `Você acertou ${acertos} de ${total} metas!`;
+  }
+</script>
+</body>
+</html>
