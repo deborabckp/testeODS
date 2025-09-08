@@ -76,7 +76,7 @@ function validarQuiz() {
   if (form.q1.value === respostas.q1) acertos++;
   if (form.q2.value === respostas.q2) acertos++;
 
-  let msg = `Você acertou ${acertos} de 3 questões.`;
+  let msg = `Você acertou ${acertos} de 5 questões.`;
   if (acertos === 3) msg += " Parabéns!";
   document.getElementById("resultadoQuiz").innerText = msg;
 }
